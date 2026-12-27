@@ -44,6 +44,15 @@ enable_testing()
 # (bundled submodules src_Manito/src_VulkanCanvas, its nested src_VulkanFontEngine, src_Manito/src_VulkanCompute); -DVK_CANVAS_DIR= etc. override.
 add_subdirectory("${MANITO_SRC_DIR}" manito_src)
 
+# Linux surface for drivers without VK_EXT_headless_surface (see doc_Manito/docs/x11_surface.tex).
+find_package(X11 REQUIRED)
+add_library(manito_x11 STATIC x11/x11_surface.cc x11/x11_install.cc)
+target_compile_definitions(manito_x11 PRIVATE MANITO_HAVE_X11 VK_USE_PLATFORM_XLIB_KHR)
+target_include_directories(manito_x11 PRIVATE ${MANITO_SRC_DIR}/engines/render/include ${X11_INCLUDE_DIR})
+target_link_libraries(manito_x11 PRIVATE vk_canvas_engine ${X11_X11_LIB})
+# Every program that links the renderer gets it (the whole archive, so the installer is not dropped).
+target_link_libraries(manito_render INTERFACE "$<LINK_LIBRARY:WHOLE_ARCHIVE,manito_x11>")
+
 set(_T "${CMAKE_CURRENT_SOURCE_DIR}")
 
 # ---- The `manito` command line (developer tool: renders a registered scene to video) ---------------
