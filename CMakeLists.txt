@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # test_Manito: every test, probe and size probe of Manito. The program lives in a SIBLING repository
 # (src_Manito); the documentation in another (doc_Manito). The engines it needs (src_VulkanCanvas,
-# src_VulkanFontEngine, src_VulkanCompute) are siblings of src_Manito, and the shared framework test
+# src_VulkanFontEngine) are siblings of src_Manito, and the shared framework test
 # canvas_records_test comes from test_VulkanCanvas. Nothing is nested; override the paths with the cache
 # variables below.
 #
@@ -41,7 +41,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 enable_testing()
 
 # The whole program: manito, manito_* libraries, shaders. Its sibling engines are found from src_Manito
-# (bundled submodules src_Manito/src_VulkanCanvas, its nested src_VulkanFontEngine, src_Manito/src_VulkanCompute); -DVK_CANVAS_DIR= etc. override.
+# (bundled submodules src_Manito/src_VulkanCanvas, its nested src_VulkanFontEngine); -DVK_CANVAS_DIR= etc. override.
 add_subdirectory("${MANITO_SRC_DIR}" manito_src)
 
 # Linux surface for drivers without VK_EXT_headless_surface (see doc_Manito/docs/x11_surface.tex).

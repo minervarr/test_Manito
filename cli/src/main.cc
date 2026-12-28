@@ -414,7 +414,7 @@ int main(int argc, char** argv) {
     if (exact_text) {
       std::string why;
       exact_on_gpu = fr.init_exact_gpu(exact_gpu, &why);
-      std::printf("exact text: %s%s%s\n", exact_on_gpu ? "GPU (vk_compute on the renderer's device)" : "CPU model",
+      std::printf("exact text: %s%s%s\n", exact_on_gpu ? "GPU (on the renderer's device)" : "CPU model",
                   exact_on_gpu ? "" : " - ", exact_on_gpu ? "" : why.c_str());
       if (exact_on_gpu)  // true only when the renderer's device has bufferDeviceAddress
         std::printf("exact text: device output (bufferDeviceAddress) %s\n", exact_gpu.deviceOutputAvailable() ? "yes" : "no");
